@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MS Typing Master – English & اردو</title>
+<meta name="claude:search" content="A professional typing tutor and speed test in English and Urdu with live WPM, accuracy, errors and a countdown. Shows a colour-coded on-screen keyboard and hands that light up the next key and finger. Similar to Typing Master, Monkeytype or Keybr.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6ebf3;--side:#fff;--panel:#fff;--panel2:#eef2f8;--text:#101827;--dim:#8592a6;--muted:#5b687b;--line:#cbd4e1;--accent:#0ea5e9;--ok:#15803d;--bad:#c62828;--badbg:#fde2e1;--amber:#f59e0b;--hand:#9fb0c8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--side:#0f172a;--panel:#1e293b;--panel2:#273449;--text:#f1f5f9;--dim:#5f7088;--muted:#94a3b8;--line:#2a3a52;--accent:#38bdf8;--ok:#4ade80;--bad:#ff8a80;--badbg:#4a2523}}
+:root[data-theme="dark"]{--bg:#0b1220;--side:#0f172a;--panel:#1e293b;--panel2:#273449;--text:#f1f5f9;--dim:#5f7088;--muted:#94a3b8;--line:#2a3a52;--accent:#38bdf8;--ok:#4ade80;--bad:#ff8a80;--badbg:#4a2523}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.4}
+.app{display:flex;min-height:100%}
+.side{width:140px;flex:none;background:var(--side);border-inline-end:1px solid var(--line);padding:16px 12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#06121f;font-weight:800;display:grid;place-items:center;margin-bottom:20px}
+.sg{display:flex;flex-direction:column;gap:4px;margin-bottom:18px}
+.sg label{font-size:.75rem;color:var(--muted);margin:0 0 2px 2px}
+.sg button{padding:8px 10px;text-align:start;border:1px solid transparent;border-radius:8px;background:none;color:var(--muted);font:inherit;font-size:.92rem;cursor:pointer}
+.sg button[aria-pressed="true"]{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.best ol{list-style:none;margin:4px 0 0;padding:0}
+.best li{display:flex;justify-content:space-between;padding:4px 2px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.best li span{color:var(--amber);font-weight:600}
+.best li:empty{display:none}
+.stage{flex:1;min-width:0;padding:20px;max-width:980px;margin:0 auto}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.head h1{font-size:1.25rem;margin:0}
+.head h1 small{font-weight:400;color:var(--muted);font-size:.85rem;margin-inline-start:8px}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#06121f;font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.prog{height:4px;background:var(--panel2)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel2);border-bottom:1px solid var(--line)}
+.stats div{padding:10px 18px}
+.stats span{display:block;font-size:.72rem;color:var(--muted)}
+.stats b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.stats .a b{color:var(--ok)}.stats .e b{color:var(--bad)}
+.textwrap{position:relative;padding:28px 32px;cursor:text}
+#text{position:relative;height:156px;overflow:hidden;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:1.5rem;line-height:52px;color:var(--dim);text-align:center;user-select:none}
+#text.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;line-height:78px;font-size:1.45rem;text-align:right}
+#text span.ok{color:var(--text)}
+#text span.bad{color:var(--bad);background:var(--badbg);border-radius:3px}
+#text span.cur{box-shadow:inset 2px 0 0 var(--accent);color:var(--text)}
+#text.ur span.cur{box-shadow:inset -2px 0 0 var(--accent)}
+#input{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;cursor:text;z-index:2}
+#hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:.85rem;color:var(--muted);pointer-events:none}
+#res{display:none;position:absolute;inset:0;z-index:3;background:var(--panel);text-align:center;padding:22px}
+#res h2{margin:0 0 6px;font-size:1.3rem}
+#res .big{font-size:3rem;font-weight:800;color:var(--accent);line-height:1.1}
+#res p{color:var(--muted);margin:4px 0 14px}
+.kbw{margin:20px auto 0;max-width:820px;background:#131c2b;border-radius:16px;padding:14px;transform:perspective(900px) rotateX(9deg);transform-origin:top;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.kr{display:flex;gap:6px;margin-bottom:6px}
+.k{flex:1 1 0;min-width:0;height:44px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.78rem;color:#fff;background:var(--kc);border:1px solid rgba(255,255,255,.12);border-bottom-width:3px;transition:transform .08s}
+.k i{font-style:normal;font-size:.6rem;opacity:.75;line-height:1}
+.k b{font-weight:500;line-height:1.1}
+.f0,.f7{--kc:#6e2a44}.f1{--kc:#6e4527}.f2{--kc:#27604a}.f3{--kc:#27468a}.f4{--kc:#2f3f8f}.f5{--kc:#4f2c80}.f6{--kc:#6e2a58}.f9,.f8{--kc:#1f5d7a}
+.k.on{background:var(--amber);color:#1a1200;box-shadow:0 0 16px rgba(245,158,11,.75);border-color:#fcd34d}
+.k.press{transform:translateY(2px);filter:brightness(1.5)}
+.hands{display:block;width:100%;max-width:640px;margin:6px auto 0}
+.hands .fg{fill:var(--hand);opacity:.85}.hands .fg.on{fill:var(--amber);opacity:1}.hands .palm{fill:var(--hand);opacity:.3}
+@media (max-width:760px){
+.app{flex-direction:column}
+.side{width:auto;display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px}
+.logo{margin:0}.sg{flex-direction:row;flex-wrap:wrap;margin:0;align-items:center}.sg label{display:none}.best{display:none}
+.stage{padding:12px}.kbw,.hands{display:none}
+.stats{grid-template-columns:repeat(2,1fr)}
+.textwrap{padding:16px}#text{font-size:1.15rem;line-height:42px;height:126px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="logo" aria-hidden="true">MS</div>
+<div class="sg" id="lang" role="group" aria-label="Language"><label>Language</label><button data-v="en" aria-pressed="true">English</button><button data-v="ur" aria-pressed="false">اردو</button></div>
+<div class="sg" id="time" role="group" aria-label="Time"><label>Time</label><button data-v="60" aria-pressed="true">1 min</button><button data-v="120" aria-pressed="false">2 min</button><button data-v="180" aria-pressed="false">3 min</button></div>
+<div class="sg" id="level" role="group" aria-label="Level"><label>Level</label><button data-v="easy" aria-pressed="true">Easy</button><button data-v="mid" aria-pressed="false">Medium</button><button data-v="hard" aria-pressed="false">Hard</button></div>
+<div class="best"><label style="font-size:.75rem;color:var(--muted)">Best WPM</label><ol id="best"></ol></div>
+</aside>
+<section class="stage">
+<div class="head"><h1>MS Typing Master<small>English & اردو</small></h1><button class="btn" id="restart">New text</button></div>
+<div class="card">
+<div class="prog"><i id="pbar"></i></div>
+<div class="stats">
+<div><span>WPM</span><b id="sWpm">0</b></div>
+<div class="a"><span>Accuracy</span><b id="sAcc">100%</b></div>
+<div class="e"><span>Errors</span><b id="sErr">0</b></div>
+<div><span>Time left</span><b id="sTime">60s</b></div>
+</div>
+<div class="textwrap" id="wrap">
+<div id="text" aria-label="Text to type"></div>
+<textarea id="input" aria-label="Typing input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<div id="hint"></div>
+<div id="res" role="status"></div>
+</div>
+</div>
+<div class="kbw" id="kbw"><div id="kb"></div></div>
+<svg class="hands" id="hands" viewBox="0 0 640 130" aria-hidden="true"></svg>
+</section>
+</div>
+<script>
+(function(){
+var P={
+en:{
+easy:["The dog runs fast in the green field.","She has a red bag and a blue pen.","We drink hot tea in the morning.","The bus comes at eight o’clock.","Tom and his sister make a cake.","It is cold today, so wear a coat.","The moon is up and the stars are out.","My mother cooks rice and fish."],
+mid:["Reading every day helps you learn new words and ideas.","A calm mind makes better choices than an angry one.","The train left the station a few minutes after noon.","Good teachers explain hard things in simple ways.","Rain fell all night, and the streets were full of water by morning.","If you keep practising, your speed will rise steadily.","The library was quiet except for the sound of turning pages.","Clean water and fresh air are important for good health."],
+hard:["Our team’s quarterly report (version 3.2) shows a 14% rise in sales, up from 9,800 to 11,200 units.","“Please be on time,” he said; “the meeting starts at 10:45 sharp.”","Photosynthesis converts sunlight, water, and carbon dioxide into glucose and oxygen.","Don’t forget: the password needs 8+ characters, one capital letter, and a symbol like @ or #.","Pakistan’s population exceeded 240 million in 2023, making it the fifth most populous country.","Excellence isn’t an act, but a habit built through consistent, deliberate practice.","The invoice total was $1,245.50, including 5% tax and a $20 delivery fee.","Wherever you go, bring along your curiosity, patience, and a good sense of humour."]},
+ur:{
+easy:["سورج صبح مشرق سے نکلتا ہے۔","ہمارے گاؤں میں ایک بڑا درخت ہے۔","امی نے ہمیں گرم روٹی دی۔","بچے میدان میں کرکٹ کھیل رہے ہیں۔","میرے ابو روز دفتر جاتے ہیں۔","آسمان پر سفید بادل ہیں۔","ہم نے باغ سے پھول توڑے۔","شام کو ہم سب مل کر چائے پیتے ہیں۔"],
+mid:["کتاب سب سے اچھی دوست ہوتی ہے جو کبھی ساتھ نہیں چھوڑتی۔","سچ بولنے والے کو دنیا میں عزت اور سکون ملتا ہے۔","اگر آپ روزانہ پندرہ منٹ مشق کریں تو رفتار تیزی سے بڑھے گی۔","بارش کے بعد زمین سے مٹی کی خوشبو آنے لگتی ہے۔","استاد کا احترام کرنا ہر شاگرد کی ذمہ داری ہے۔","صحت مند رہنے کے لیے متوازن غذا اور نیند بہت ضروری ہے۔","ہمیں اپنے بزرگوں کی باتیں غور سے سننی چاہییں۔","جو شخص وقت پر کام کرتا ہے وہ کبھی پریشان نہیں ہوتا۔"],
+hard:["لاہور پنجاب کا دارالحکومت ہے اور اپنی تاریخی عمارتوں کی وجہ سے مشہور ہے۔","دریائے سندھ ہمالیہ سے نکل کر پورے ملک سے گزرتا ہوا سمندر میں جا گرتا ہے۔","تعلیم، محنت اور دیانت داری کسی بھی قوم کی ترقی کی بنیاد ہوتی ہیں؛ انہیں نظرانداز نہیں کرنا چاہیے۔","کمپیوٹر کی ایجاد نے انسانی زندگی کو بے حد آسان اور تیز رفتار بنا دیا ہے۔","اکثر لوگ سمجھتے ہیں کہ کامیابی راتوں رات مل جاتی ہے، حالانکہ ایسا نہیں ہوتا۔","موسمِ بہار میں کھیتوں میں سرسوں کے پیلے پھول دور تک پھیلے نظر آتے ہیں۔","ٹائپنگ میں مہارت حاصل کرنے کے لیے صحیح انگلیوں سے صحیح بٹن دبانا ضروری ہے۔","رات کے وقت آسمان پر ہزاروں ستارے چمکتے ہیں اور چاند اپنی روشنی بکھیرتا ہے۔"]}};
+var $=function(i){return document.getElementById(i)};
+var st={lang:"en",level:"easy",time:60,target:"",started:false,done:false,t0:0,timer:null,typed:0,errors:0};
+var box=$("text"),inp=$("input"),used={},best=[],M={},H={};
+try{best=JSON.parse(localStorage.getItem("mstm-best")||"[]")}catch(e){best=[]}
+
+/* keyboard */
+var KR=[
+{n:"`1234567890-=",s:"~!@#$%^&*()_+",f:[0,0,1,2,3,3,4,4,5,6,7,7,7],post:[["Backspace",2,7]]},
+{pre:[["Tab",1.5,0]],n:"qwertyuiop[]\\",s:"QWERTYUIOP{}|",f:[0,1,2,3,3,4,4,5,6,7,7,7,7]},
+{pre:[["Caps",1.8,0]],n:"asdfghjkl;'",s:"ASDFGHJKL:\"",f:[0,1,2,3,3,4,4,5,6,7,7],post:[["Enter",2.2,7]]},
+{pre:[["Shift",2.3,0,"sl"]],n:"zxcvbnm,./",s:"ZXCVBNM<>?",f:[0,1,2,3,3,4,4,5,6,7],post:[["Shift",2.7,7,"sr"]]},
+{sp:1}];
+function mk(l,g,f){var d=document.createElement("div");d.className="k f"+f;d.style.flexGrow=g;d.innerHTML=l;return d}
+var kb=$("kb"),SH={};
+KR.forEach(function(r){
+  var row=document.createElement("div");row.className="kr";
+  if(r.sp){
+    row.appendChild(mk("Ctrl",1.3,7));row.appendChild(mk("Alt",1.3,8));
+    var sp=mk("",7,9);row.appendChild(sp);M[" "]={el:sp,f:9};
+    row.appendChild(mk("Alt",1.3,8));row.appendChild(mk("Ctrl",1.3,7));
+  }else{
+    (r.pre||[]).forEach(function(p){var e=mk(p[0],p[1],p[2]);if(p[3])SH[p[3]]=e;row.appendChild(e)});
+    for(var i=0;i<r.n.length;i++){
+      var n=r.n[i],s=r.s[i],f=r.f[i];
+      var e=mk(/[a-z]/.test(n)?"<b>"+s+"</b>":"<i>"+s.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</i><b>"+n.replace(/</g,"&lt;")+"</b>",1,f);
+      M[n]={el:e,f:f};M[s]={el:e,f:f,sh:1};row.appendChild(e);
+    }
+    (r.post||[]).forEach(function(p){var e=mk(p[0],p[1],p[2]);if(p[3])SH[p[3]]=e;row.appendChild(e)});
+  }
+  kb.appendChild(row);
+});
+/* hands */
+var hs=$("hands"),HD=[[0,50,55],[1,100,75],[2,150,85],[3,200,75],[8,255,48],[9,345,48],[4,400,75],[5,450,85],[6,500,75],[7,550,55]],hh='<rect class="palm" x="40" y="96" width="250" height="34" rx="14"/><rect class="palm" x="350" y="96" width="250" height="34" rx="14"/>';
+HD.forEach(function(d){hh+='<rect class="fg" data-f="'+d[0]+'" x="'+d[1]+'" y="'+(130-d[2])+'" width="42" height="'+d[2]+'" rx="20"/>'});
+hs.innerHTML=hh;
+[].forEach.call(hs.querySelectorAll(".fg"),function(r){H[r.getAttribute("data-f")]=r});
+
+function light(i){
+  [].forEach.call(document.querySelectorAll(".k.on,.fg.on"),function(e){e.classList.remove("on")});
+  if(st.lang!=="en"||st.done)return;
+  var m=M[st.target[i]];if(!m)return;
+  m.el.classList.add("on");H[m.f]&&H[m.f].classList.add("on");
+  if(m.sh){var left=m.f<4;var s=left?SH.sr:SH.sl;s.classList.add("on");H[left?7:0].classList.add("on")}
+}
+
+/* text */
+function pick(){
+  var k=st.lang+st.level,pool=P[st.lang][st.level],u=used[k]||(used[k]=[]);
+  var free=pool.filter(function(s){return u.indexOf(s)<0});
+  if(free.length<3){u.length=0;free=pool.slice()}
+  var out=[];
+  while(out.length<3&&free.length)out.push(free.splice(Math.floor(Math.random()*free.length),1)[0]);
+  u.push.apply(u,out);return out.join(" ");
+}
+function render(v){
+  var t=st.target,h="";
+  for(var i=0;i<t.length;i++){
+    var c=t[i].replace(/&/g,"&amp;").replace(/</g,"&lt;"),cl="";
+    if(i<v.length)cl=v[i]===t[i]?"ok":"bad";else if(i===v.length)cl="cur";
+    h+=cl?'<span class="'+cl+'">'+c+'</span>':c;
+  }
+  box.innerHTML=h;
+  $("pbar").style.width=Math.min(100,100*v.length/t.length)+"%";
+  var cur=box.querySelector(".cur");
+  if(cur)box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2+26);
+  light(v.length);
+}
+function setStats(t,w,a,e){$("sTime").textContent=t+"s";$("sWpm").textContent=w;$("sAcc").textContent=a+"%";$("sErr").textContent=e}
+function reset(n){
+  clearInterval(st.timer);
+  st.started=false;st.done=false;st.typed=0;st.errors=0;
+  if(n||!st.target)st.target=pick();
+  var ur=st.lang==="ur";
+  box.className=ur?"ur":"";box.dir=ur?"rtl":"ltr";inp.dir=box.dir;
+  document.documentElement.lang=st.lang;
+  inp.value="";inp.disabled=false;box.scrollTop=0;
+  $("res").style.display="none";
+  $("kbw").style.display=ur?"none":"";hs.style.display=ur?"none":"";
+  var h=$("hint");h.style.display="block";
+  h.textContent="Click here and start typing. The timer starts with your first key."+(ur?" Turn on an Urdu keyboard first.":"");
+  setStats(st.time,0,100,0);render("");
+}
+function stats(){
+  var v=inp.value,c=0;
+  for(var i=0;i<v.length;i++)if(v[i]===st.target[i])c++;
+  var m=Math.max((Date.now()-st.t0)/60000,1/600);
+  return{wpm:Math.round(c/5/m),acc:st.typed?Math.max(0,Math.round(100*(st.typed-st.errors)/st.typed)):100,c:c,len:v.length};
+}
+function tick(){
+  var left=st.time-Math.floor((Date.now()-st.t0)/1000);
+  if(left<=0){finish();return}
+  var s=stats();setStats(left,s.wpm,s.acc,st.errors);
+}
+function showBest(){
+  $("best").innerHTML=best.map(function(b,i){return"<li><span>"+(i+1)+"</span><b>"+b+"</b></li>"}).join("");
+}
+function finish(){
+  if(st.done)return;
+  st.done=true;clearInterval(st.timer);inp.disabled=true;light(0);
+  var s=stats();setStats(0,s.wpm,s.acc,st.errors);
+  best.push(s.wpm);best.sort(function(a,b){return b-a});best=best.slice(0,3);
+  try{localStorage.setItem("mstm-best",JSON.stringify(best))}catch(e){}
+  showBest();
+  var g=s.wpm>=40&&s.acc>=95?"Excellent":s.wpm>=25&&s.acc>=90?"Good work":"Keep practising";
+  var r=$("res");
+  r.innerHTML="<h2>"+g+"</h2><div class=\"big\">"+s.wpm+" WPM</div><p>Accuracy "+s.acc+"% · "+st.errors+" errors · "+s.c+" correct characters</p><button class=\"btn\" id=\"again\">Try again</button>";
+  r.style.display="block";
+  $("again").onclick=function(){reset(true);inp.focus()};
+}
+inp.addEventListener("input",function(e){
+  if(st.done)return;
+  if(!st.started){st.started=true;st.t0=Date.now();st.timer=setInterval(tick,250);$("hint").style.display="none"}
+  var v=inp.value;
+  if(e.inputType&&e.inputType.indexOf("insert")===0&&e.data){
+    for(var k=0;k<e.data.length;k++){st.typed++;var ix=v.length-e.data.length+k;if(v[ix]!==st.target[ix])st.errors++}
+  }
+  if(v.length>=st.target.length){st.target+=" "+pick();inp.value=v+" ";v=inp.value}
+  render(v);
+});
+inp.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){reset(true);return}
+  var m=M[e.key];
+  if(m){m.el.classList.add("press");setTimeout(function(){m.el.classList.remove("press")},110)}
+});
+inp.addEventListener("paste",function(e){e.preventDefault()});
+$("wrap").addEventListener("click",function(){if(!inp.disabled)inp.focus()});
+function wire(id,key,num){
+  var g=$(id);
+  g.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    [].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    st[key]=num?parseInt(b.dataset.v,10):b.dataset.v;
+    reset(key!=="time");inp.focus();
+  });
+}
+wire("lang","lang");wire("level","level");wire("time","time",true);
+$("restart").onclick=function(){reset(true);inp.focus()};
+showBest();reset(true);inp.focus();
+})();
+</script>
+</body>
+</html>
